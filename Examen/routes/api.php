@@ -14,11 +14,11 @@ Route::get('/hola', function () {
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:6,1');
 
+Route::get('/productos', [ProductoController::class, 'index']);
+Route::get('/productos/{id}', [ProductoController::class, 'show']);
+
 Route::middleware(['auth:sanctum', 'throttle:60,1'])
     ->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
-        Route::get('/producto', [ProductoController::class, 'index']);
-        Route::get('/producto/{id}', [ProductoController::class, 'show'])
-            ->whereNumber('id');
-    });
+});
