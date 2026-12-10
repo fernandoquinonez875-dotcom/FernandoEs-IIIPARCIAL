@@ -14,6 +14,7 @@ Route::get('/hola', function () {
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:6,1');
 
+Route::post('/productos', [ProductoController::class, 'store']);
 Route::get('/productos', [ProductoController::class, 'index']);
 Route::get('/productos/{id}', [ProductoController::class, 'show']);
 
